@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Tahun Perjalanan Ayah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-1: #EAF6FF;
+    --sky-2: #D6EEFF;
+    --sky-3: #BFE4FF;
+    --sky-4: #A7D8FF;
+    --sky-5: #87CEFA;
+    --white: #FFFFFF;
+    --silver: rgba(200,220,240,0.6);
+    --text-dark: #2a4a6b;
+    --text-mid: #3a6080;
+    --text-soft: #5a80a0;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--sky-1);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===================== CANVAS OVERLAY ===================== */
+  #particleCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===================== SECTION BASE ===================== */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  /* ===================== SECTION 1: HERO ===================== */
+  #hero {
+    background: linear-gradient(180deg, #c8e8ff 0%, #dff1ff 40%, #eaf6ff 100%);
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cloud-wrap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50px;
+    filter: blur(2px);
+    animation: floatCloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+  }
+  .cloud-1 { width: 180px; height: 55px; top: 12%; animation-duration: 38s; animation-delay: 0s; }
+  .cloud-1::before { width: 90px; height: 80px; top: -40px; left: 25px; }
+  .cloud-1::after { width: 60px; height: 55px; top: -25px; left: 85px; }
+  .cloud-2 { width: 130px; height: 40px; top: 25%; animation-duration: 52s; animation-delay: -15s; }
+  .cloud-2::before { width: 65px; height: 58px; top: -30px; left: 18px; }
+  .cloud-2::after { width: 45px; height: 40px; top: -18px; left: 60px; }
+  .cloud-3 { width: 220px; height: 65px; top: 55%; animation-duration: 44s; animation-delay: -8s; }
+  .cloud-3::before { width: 110px; height: 95px; top: -48px; left: 30px; }
+  .cloud-3::after { width: 75px; height: 65px; top: -30px; left: 105px; }
+  .cloud-4 { width: 100px; height: 32px; top: 72%; animation-duration: 60s; animation-delay: -22s; }
+  .cloud-4::before { width: 50px; height: 45px; top: -22px; left: 14px; }
+  .cloud-4::after { width: 35px; height: 30px; top: -14px; left: 45px; }
+  .cloud-5 { width: 160px; height: 48px; top: 38%; animation-duration: 48s; animation-delay: -30s; }
+  .cloud-5::before { width: 80px; height: 72px; top: -36px; left: 22px; }
+  .cloud-5::after { width: 55px; height: 48px; top: -22px; left: 75px; }
+
+  @keyframes floatCloud {
+    0% { transform: translateX(-350px); opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 1; }
+    100% { transform: translateX(calc(100vw + 350px)); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-line {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text-mid);
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 0.03em;
+    line-height: 1.8;
+    animation: fadeUp 1.2s ease forwards;
+  }
+  .hero-line:nth-child(1) { animation-delay: 0.5s; }
+  .hero-line:nth-child(2) { animation-delay: 1.8s; }
+
+  .hero-fifty {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(7rem, 22vw, 14rem);
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(135deg, #5aacde 0%, #87cefa 40%, #a7d8ff 70%, #5aacde 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: 0;
+    transform: scale(0.85);
+    animation: popIn 1.4s cubic-bezier(0.16,1,0.3,1) 3.4s forwards;
+    line-height: 1;
+    filter: drop-shadow(0 8px 24px rgba(135,206,250,0.4));
+    margin: 8px 0;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 1s ease 5s forwards;
+  }
+
+  .hero-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.8vw, 1.4rem);
+    color: var(--text-mid);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-btn {
+    margin-top: 40px;
+    display: inline-block;
+    opacity: 0;
+    animation: fadeUp 1s ease 6.2s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #87CEFA, #a7d8ff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(135,206,250,0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(135,206,250,0.55);
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===================== SECTION 2: SOSOK AYAH ===================== */
+  #sosok {
+    background: linear-gradient(180deg, #eaf6ff 0%, #dff1ff 100%);
+    flex-direction: column;
+  }
+
+  .section-inner {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .reveal-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    text-align: center;
+  }
+  .reveal-line.visible { opacity: 1; transform: translateY(0); }
+
+  .reveal-line.highlight {
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 600;
+    color: #4a90c4;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #87cefa, transparent);
+    margin: 40px auto;
+  }
+
+  /* ===================== SECTION 3: YANG BARU KUPAHAMI ===================== */
+  #pahami {
+    background: linear-gradient(180deg, #dff1ff 0%, #eaf6ff 100%);
+    flex-direction: column;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 48px;
+    font-style: italic;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .type-block {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+    color: var(--text-mid);
+    line-height: 2;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    font-weight: 300;
+  }
+
+  .type-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: #87cefa;
+    vertical-align: middle;
+    margin-left: 2px;
+    animation: blink 0.8s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .glass-quote {
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 32px 36px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(135,206,250,0.15);
+    margin-top: 40px;
+    max-width: 640px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .glass-quote.visible { opacity: 1; transform: translateY(0); }
+
+  .glass-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text-dark);
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  /* ===================== SECTION 4: TIMELINE ===================== */
+  #timeline {
+    background: linear-gradient(180deg, #eaf6ff 0%, #d6eeff 100%);
+    flex-direction: column;
+    padding: 80px 24px;
+  }
+
+  .timeline-wrap {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+  }
+
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, #87cefa 10%, #87cefa 90%, transparent);
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 600px) {
+    .timeline-line { left: 28px; }
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 56px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+  @media (max-width: 600px) {
+    .timeline-item, .timeline-item:nth-child(even) {
+      flex-direction: row;
+      padding-left: 60px;
+    }
+  }
+
+  .timeline-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    width: 80px;
+  }
+
+  .timeline-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #87cefa, #bfe4ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 16px rgba(135,206,250,0.4);
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-dot-wrap {
+      position: absolute;
+      left: 4px;
+      width: 48px;
+    }
+  }
+
+  .timeline-content {
+    flex: 1;
+    padding: 0 32px;
+  }
+  .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+  @media (max-width: 600px) {
+    .timeline-content, .timeline-item:nth-child(even) .timeline-content {
+      text-align: left;
+      padding: 0;
+    }
+  }
+
+  .timeline-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #87cefa;
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ===================== SECTION 5: SURAT ===================== */
+  #surat {
+    background: linear-gradient(180deg, #d6eeff 0%, #c8e8ff 100%);
+    flex-direction: column;
+    padding: 80px 24px;
+  }
+
+  .letter-card {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 24px;
+    padding: clamp(32px, 6vw, 60px);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 16px 60px rgba(135,206,250,0.2), 0 2px 8px rgba(255,255,255,0.8) inset;
+    max-width: 760px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(135,206,250,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .letter-card.visible { opacity: 1; transform: translateY(0); }
+
+  .letter-salutation {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--text-dark);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .letter-body {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: var(--text-mid);
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  .letter-body p { margin-bottom: 20px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+
+  .letter-closing {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--text-dark);
+    margin-top: 32px;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .letter-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #87cefa, transparent);
+    margin: 24px 0;
+  }
+
+  /* ===================== SECTION 6: PERAYAAN ===================== */
+  #perayaan {
+    background: linear-gradient(180deg, #bfe4ff 0%, #d6eeff 100%);
+    flex-direction: column;
+    text-align: center;
+    min-height: 80vh;
+  }
+
+  .celebration-fifty {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 26vw, 18rem);
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(135deg, #5aacde, #87cefa, #c8e8ff, #87cefa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    line-height: 1;
+    filter: drop-shadow(0 12px 36px rgba(135,206,250,0.5));
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .celebration-fifty.visible { opacity: 1; transform: scale(1); }
+
+  .celebration-text {
+    max-width: 600px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+  }
+  .celebration-text.visible { opacity: 1; transform: translateY(0); }
+
+  .celebration-text p {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 10px;
+  }
+
+  /* ===================== SECTION 7: PENUTUP ===================== */
+  #penutup {
+    background: linear-gradient(180deg, #c8e8ff 0%, #eaf6ff 50%, #fff8f0 100%);
+    flex-direction: column;
+    text-align: center;
+    padding: 80px 24px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sunrise-glow {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center, rgba(255,200,120,0.25) 0%, rgba(255,160,80,0.1) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%,100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .thankyou-lines {
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+
+  .ty-line {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+    color: var(--text-soft);
+    font-weight: 300;
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .ty-line.visible { opacity: 1; transform: translateY(0); }
+  .ty-line:nth-child(1) { transition-delay: 0s; }
+  .ty-line:nth-child(2) { transition-delay: 0.2s; }
+  .ty-line:nth-child(3) { transition-delay: 0.4s; }
+  .ty-line:nth-child(4) { transition-delay: 0.6s; }
+
+  .hbd-main {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease 1s, transform 1s ease 1s;
+  }
+  .hbd-main.visible { opacity: 1; transform: translateY(0); }
+
+  .hbd-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(135deg, #5aacde, #87cefa, #4a90c4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 1s ease 1.3s, transform 1s ease 1.3s;
+  }
+  .hbd-sub.visible { opacity: 1; transform: translateY(0); }
+
+  .love-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 1.8s, transform 1s ease 1.8s;
+  }
+  .love-lines.visible { opacity: 1; transform: translateY(0); }
+
+  .love-line {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .love-line.bold {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #4a90c4;
+    font-style: italic;
+  }
+
+  .btn-repeat {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 2.5s, transform 1s ease 2.5s;
+  }
+  .btn-repeat.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===================== CANVAS EFFECTS ===================== */
+  #effectCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ===================== HEARTS ===================== */
+  .floating-heart {
+    position: fixed;
+    font-size: 1.2rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 998;
+    animation: floatHeart 4s ease-out forwards;
+  }
+  @keyframes floatHeart {
+    0% { opacity: 0.9; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.5) rotate(20deg); }
+  }
+
+  /* ===================== GLOW DOTS ===================== */
+  .glow-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(135,206,250,0.3) 0%, transparent 70%);
+    pointer-events: none;
+    animation: glowFloat 6s ease-in-out infinite alternate;
+  }
+  @keyframes glowFloat {
+    0% { transform: translateY(0) scale(1); opacity: 0.4; }
+    100% { transform: translateY(-30px) scale(1.2); opacity: 0.8; }
+  }
+
+  /* ===================== SCROLL INDICATOR ===================== */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 1s ease 7.5s forwards;
+  }
+  .scroll-indicator span {
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .scroll-dot {
+    width: 6px; height: 6px;
+    background: #87cefa;
+    border-radius: 50%;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* Mobile fixes */
+  @media (max-width: 480px) {
+    .timeline-dot-wrap { width: 48px; }
+    .letter-card { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+<canvas id="effectCanvas"></canvas>
+
+<!-- ============ SECTION 1: HERO ============ -->
+<section id="hero">
+  <div class="cloud-wrap">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-line">Hari ini bukan hanya tentang bertambahnya usia.</p>
+    <p class="hero-line" style="animation-delay:1.8s; margin-bottom: 16px;">Hari ini tentang sebuah perjalanan panjang yang penuh cerita.</p>
+
+    <div class="hero-fifty">50</div>
+
+    <div class="hero-tags">
+      <span class="hero-tag">50 Tahun Perjalanan</span>
+      <span class="hero-tag">50 Tahun Perjuangan</span>
+      <span class="hero-tag">50 Tahun Kasih Sayang</span>
+    </div>
+
+    <div class="hero-btn">
+      <a href="#sosok" class="btn">Mulai Perjalanan ↓</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: SOSOK AYAH ============ -->
+<section id="sosok">
+  <div class="section-inner">
+    <p class="reveal-line">Ada orang yang selalu terlihat kuat.</p>
+    <p class="reveal-line">Meski kami tidak selalu tahu apa yang sedang ia hadapi.</p>
+    <div class="section-divider"></div>
+    <p class="reveal-line">Ada orang yang selalu berusaha memberikan yang terbaik.</p>
+    <p class="reveal-line">Meski sering kali harus mengorbankan dirinya sendiri.</p>
+    <div class="section-divider"></div>
+    <p class="reveal-line highlight">Orang itu adalah Ayah.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: YANG BARU KUPAHAMI ============ -->
+<section id="pahami">
+  <div class="section-inner" style="text-align:center;">
+    <h2 class="section-title">Yang Baru Aku Pahami...</h2>
+
+    <div class="type-block">
+      <span id="typeTarget"></span><span class="type-cursor" id="typeCursor"></span>
+    </div>
+
+    <div class="glass-quote">
+      <p>
+        "Dulu aku pikir Ayah tidak pernah lelah.<br>
+        Sekarang aku tahu — Ayah hanya tidak pernah menunjukkannya."
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: TIMELINE ============ -->
+<section id="timeline">
+  <h2 class="section-title" style="margin-bottom: 64px;">Perjalanan Seorang Ayah</h2>
+
+  <div class="timeline-wrap">
+    <div class="timeline-line"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">🌅</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Masa Muda</div>
+        <div class="timeline-title">Ketika Segalanya Dimulai</div>
+        <div class="timeline-desc">Setiap orang punya masa muda penuh dengan mimpi dan keberanian. Ayah pun demikian — berdiri di depan kehidupan dengan tangan kosong tapi hati yang penuh tekad.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">⭐</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Impian</div>
+        <div class="timeline-title">Mimpi yang Dikejar</div>
+        <div class="timeline-desc">Ayah punya mimpi. Dan Ayah tidak diam menunggu — Ayah melangkah, mencoba, dan terus bergerak meski jalannya tidak selalu mulus.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">💪</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Kerja Keras</div>
+        <div class="timeline-title">Tidak Ada yang Instan</div>
+        <div class="timeline-desc">Aku melihat sendiri bagaimana Ayah bekerja. Betapa banyak waktu, tenaga, dan pikiran yang Ayah curahkan setiap harinya — demi kami, demi keluarga.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">🌊</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Tantangan</div>
+        <div class="timeline-title">Badai yang Dihadapi</div>
+        <div class="timeline-desc">Ada masa-masa sulit yang Ayah lalui tanpa banyak bicara. Ayah tidak menceritakan semuanya — tapi aku tahu, perjuangan itu nyata dan berat.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">🏠</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Keluarga</div>
+        <div class="timeline-title">Alasan Segalanya</div>
+        <div class="timeline-desc">Di tengah semua kesibukan dan perjuangan itu, Ayah tidak pernah lupa untuk pulang. Itu bukan hal kecil — itu adalah bentuk cinta yang paling nyata.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot-wrap"><div class="timeline-dot">🌿</div></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Kebijaksanaan</div>
+        <div class="timeline-title">50 Tahun Penuh Makna</div>
+        <div class="timeline-desc">Kini di usia 50, Ayah telah melewati lebih banyak hal dari yang bisa aku bayangkan. Dan dari semua itu, lahirlah kebijaksanaan yang menjadi teladan bagiku.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 5: SURAT ============ -->
+<section id="surat">
+  <h2 class="section-title">Surat untuk Ayah</h2>
+
+  <div class="letter-card">
+    <div class="letter-salutation">Untuk Ayah yang aku sayangi,</div>
+
+    <div class="letter-line"></div>
+
+    <div class="letter-body">
+      <p>
+        Aku tidak pandai mengungkapkan perasaan secara langsung. Mungkin Ayah sudah tahu itu. Tapi hari ini aku ingin mencoba — karena ada terlalu banyak hal yang sudah lama ingin aku sampaikan.
+      </p>
+      <p>
+        Waktu kecil, aku tidak terlalu paham apa yang Ayah lakukan setiap hari. Yang aku tahu, Ayah selalu pergi pagi dan pulang malam. Yang aku tahu, Ayah selalu ada ketika aku butuh sesuatu. Waktu itu, itu terasa biasa saja. Tapi sekarang, aku mengerti betapa luar biasanya semua itu.
+      </p>
+      <p>
+        Aku tumbuh melihat Ayah bekerja, berpikir, berjuang. Aku melihat bagaimana Ayah menghadapi masa-masa sulit tanpa banyak mengeluh. Aku melihat bagaimana Ayah terus bangkit meski tidak semuanya berjalan sesuai rencana. Dan diam-diam, aku belajar banyak dari semua itu.
+      </p>
+      <p>
+        Terima kasih, Yah. Terima kasih karena tidak pernah menyerah — meski aku tahu ada momen-momen di mana menyerah mungkin terasa jauh lebih mudah. Terima kasih karena selalu berusaha memberikan yang terbaik, bahkan saat keadaan tidak memihak. Terima kasih karena selalu menjadi tempat aku belajar tentang kerja keras, ketekunan, dan tanggung jawab.
+      </p>
+      <p>
+        Aku bangga, Yah. Benar-benar bangga menjadi anakmu. Bukan karena apa yang Ayah miliki atau apa yang Ayah capai — tapi karena cara Ayah menjalani hidup. Cara Ayah tidak pernah menyerah pada keadaan. Cara Ayah tetap berdiri meski angin bertiup kencang.
+      </p>
+      <p>
+        Aku mungkin tidak sering bilang ini secara langsung. Tapi aku bersyukur setiap hari terlahir sebagai anak Ayah. Aku bersyukur punya seseorang seperti Ayah yang bisa aku lihat dan jadikan panutan.
+      </p>
+      <p>
+        Hari ini Ayah genap 50 tahun. Ini bukan sekadar angka — ini adalah 50 tahun penuh perjalanan, pengorbanan, dan cinta yang luar biasa. Semoga Ayah tahu, semua perjuangan itu tidak pernah sia-sia. Tidak pernah.
+      </p>
+    </div>
+
+    <div class="letter-line"></div>
+
+    <div class="letter-closing">
+      Dengan sepenuh hati,<br>
+      Anakmu yang selalu menyayangimu. 🤍
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: PERAYAAN ============ -->
+<section id="perayaan">
+  <div class="celebration-fifty" id="celFifty">50</div>
+  <div class="section-divider" style="margin: 24px auto;"></div>
+  <div class="celebration-text" id="celText">
+    <p>Hari ini kami tidak hanya merayakan usia.</p>
+    <p>Kami merayakan semua perjuangan yang telah Ayah lalui.</p>
+    <p>Kami merayakan cinta yang selalu Ayah berikan.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 7: PENUTUP ============ -->
+<section id="penutup">
+  <div class="sunrise-glow"></div>
+
+  <div class="thankyou-lines" id="tyLines">
+    <p class="ty-line">Terima kasih.</p>
+    <p class="ty-line">Untuk setiap lelah yang tidak pernah Ayah ceritakan.</p>
+    <p class="ty-line">Untuk setiap doa yang tidak pernah kami dengar.</p>
+    <p class="ty-line">Untuk setiap pengorbanan yang tidak pernah dihitung.</p>
+  </div>
+
+  <div class="hbd-main" id="hbdMain">Selamat Ulang Tahun ke-</div>
+  <div class="hbd-sub" id="hbdSub">50, Ayah 🎂</div>
+
+  <div class="love-lines" id="loveLines">
+    <p class="love-line">Aku bangga menjadi anakmu.</p>
+    <p class="love-line">Aku bersyukur terlahir sebagai anakmu.</p>
+    <p class="love-line bold">Aku sayang Ayah. 🤍</p>
+  </div>
+
+  <div class="btn-repeat" id="btnRepeat">
+    <a href="#hero" class="btn" onclick="setTimeout(triggerFireworks,800)">Ulangi Perjalanan ↑</a>
+  </div>
+</section>
+
+<script>
+// ===================== PARTICLES =====================
+(function() {
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.r = Math.random() * 2.5 + 0.5;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = -Math.random() * 0.4 - 0.1;
+      this.alpha = Math.random() * 0.4 + 0.1;
+      this.life = 0;
+      this.maxLife = Math.random() * 300 + 200;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life++;
+      if (this.life > this.maxLife || this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha * (1 - this.life/this.maxLife);
+      ctx.fillStyle = '#87CEFA';
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = '#87CEFA';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ===================== EFFECT CANVAS (confetti + fireworks) =====================
+const fxCanvas = document.getElementById('effectCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+fxCanvas.width = window.innerWidth;
+fxCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  fxCanvas.width = window.innerWidth;
+  fxCanvas.height = window.innerHeight;
+});
+
+let fxParticles = [];
+let fxActive = false;
+
+class FxParticle {
+  constructor(x, y, type) {
+    this.x = x || Math.random() * fxCanvas.width;
+    this.y = y || 0;
+    this.type = type || 'confetti';
+    this.r = Math.random() * 6 + 2;
+    this.color = ['#87CEFA','#BFE4FF','#A7D8FF','#D6EEFF','#FFFFFF','#C8E8FF','#5aacde'][Math.floor(Math.random()*7)];
+    this.speedX = (Math.random()-0.5) * 6;
+    this.speedY = type === 'firework' ? Math.random() * -8 - 4 : Math.random() * 4 + 1;
+    this.gravity = type === 'firework' ? 0.18 : 0.08;
+    this.alpha = 1;
+    this.decay = Math.random() * 0.012 + 0.008;
+    this.rotation = Math.random() * Math.PI * 2;
+    this.rotSpeed = (Math.random()-0.5) * 0.15;
+    this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+  }
+  update() {
+    this.speedY += this.gravity;
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.alpha -= this.decay;
+    this.rotation += this.rotSpeed;
+  }
+  draw() {
+    fxCtx.save();
+    fxCtx.globalAlpha = Math.max(0, this.alpha);
+    fxCtx.fillStyle = this.color;
+    fxCtx.translate(this.x, this.y);
+    fxCtx.rotate(this.rotation);
+    if (this.shape === 'rect') {
+      fxCtx.fillRect(-this.r/2, -this.r/2, this.r, this.r*1.5);
+    } else {
+      fxCtx.beginPath();
+      fxCtx.arc(0, 0, this.r/2, 0, Math.PI*2);
+      fxCtx.fill();
+    }
+    fxCtx.restore();
+  }
+}
+
+function triggerConfetti() {
+  for (let i = 0; i < 120; i++) {
+    setTimeout(() => {
+      fxParticles.push(new FxParticle(Math.random()*fxCanvas.width, -10, 'confetti'));
+    }, i * 20);
+  }
+}
+
+function triggerFireworks() {
+  const colors = ['#87CEFA','#BFE4FF','#5aacde','#A7D8FF','#FFFFFF'];
+  for (let f = 0; f < 5; f++) {
+    setTimeout(() => {
+      const cx = Math.random() * fxCanvas.width * 0.8 + fxCanvas.width * 0.1;
+      const cy = Math.random() * fxCanvas.height * 0.5;
+      for (let i = 0; i < 60; i++) {
+        const p = new FxParticle(cx, cy, 'firework');
+        const angle = (i / 60) * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        p.speedX = Math.cos(angle) * speed;
+        p.speedY = Math.sin(angle) * speed;
+        p.color = colors[Math.floor(Math.random()*colors.length)];
+        p.r = Math.random() * 5 + 2;
+        fxParticles.push(p);
+      }
+    }, f * 400);
+  }
+}
+
+function spawnHeart() {
+  const el = document.createElement('div');
+  el.className = 'floating-heart';
+  el.textContent = ['🤍','💙','🩵'][Math.floor(Math.random()*3)];
+  el.style.left = Math.random()*90 + 'vw';
+  el.style.bottom = '10vh';
+  el.style.fontSize = (Math.random()*12+14) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+function fxLoop() {
+  fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  fxParticles = fxParticles.filter(p => p.alpha > 0);
+  fxParticles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(fxLoop);
+}
+fxLoop();
+
+// ===================== SCROLL REVEAL =====================
+function revealOnScroll() {
+  const reveals = document.querySelectorAll('.reveal-line, .glass-quote, .timeline-item, .section-title, .letter-card, .ty-line, .hbd-main, .hbd-sub, .love-lines, .btn-repeat, .celebration-fifty, .celebration-text');
+  const winH = window.innerHeight;
+  reveals.forEach((el, i) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < winH * 0.88) {
+      el.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+// ===================== TYPING ANIMATION =====================
+const typeTexts = [
+  "Waktu kecil, aku belum benar-benar memahami perjuangan Ayah.",
+  "Yang aku lihat hanyalah Ayah yang selalu sibuk, selalu pergi, selalu berusaha.",
+  "Tapi semakin dewasa, aku semakin mengerti.",
+  "Banyak hal yang dulu terlihat biasa...",
+  "ternyata adalah bentuk kasih sayang yang luar biasa.",
+  "Menjadi ayah — ternyata tidak mudah.",
+  "Dan Ayah melakukannya dengan sepenuh hati."
+];
+
+let typeIdx = 0, charIdx = 0, fullText = '';
+const typeTarget = document.getElementById('typeTarget');
+let typingStarted = false;
+
+function typeNext() {
+  if (typeIdx >= typeTexts.length) {
+    document.getElementById('typeCursor').style.display = 'none';
+    return;
+  }
+  const current = typeTexts[typeIdx];
+  if (charIdx < current.length) {
+    fullText += current[charIdx];
+    typeTarget.textContent = fullText;
+    charIdx++;
+    setTimeout(typeNext, 45);
+  } else {
+    fullText += '\n';
+    typeTarget.style.whiteSpace = 'pre-line';
+    typeTarget.textContent = fullText;
+    typeIdx++;
+    charIdx = 0;
+    setTimeout(typeNext, 900);
+  }
+}
+
+function startTypingIfInView() {
+  if (typingStarted) return;
+  const section = document.getElementById('pahami');
+  const rect = section.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.7) {
+    typingStarted = true;
+    setTimeout(typeNext, 400);
+  }
+}
+window.addEventListener('scroll', startTypingIfInView);
+startTypingIfInView();
+
+// ===================== CELEBRATION TRIGGER =====================
+let celebrationDone = false;
+function checkCelebration() {
+  if (celebrationDone) return;
+  const sec = document.getElementById('perayaan');
+  const rect = sec.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.6) {
+    celebrationDone = true;
+    triggerConfetti();
+    let heartInterval = setInterval(spawnHeart, 500);
+    setTimeout(() => clearInterval(heartInterval), 6000);
+  }
+}
+
+let closingDone = false;
+function checkClosing() {
+  if (closingDone) return;
+  const sec = document.getElementById('penutup');
+  const rect = sec.getBoundingClientRect();
+  if (rect.top < window.innerHeight * 0.7) {
+    closingDone = true;
+    setTimeout(() => {
+      triggerFireworks();
+      let heartInterval2 = setInterval(spawnHeart, 400);
+      setTimeout(() => clearInterval(heartInterval2), 8000);
+    }, 2000);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  checkCelebration();
+  checkClosing();
+});
+
+// ===================== GLOW DOTS =====================
+(function() {
+  const sections = ['#hero','#sosok','#pahami'];
+  sections.forEach(sel => {
+    const sec = document.querySelector(sel);
+    if (!sec) return;
+    for (let i = 0; i < 3; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'glow-dot';
+      const size = Math.random()*120+60;
+      dot.style.cssText = `
+        width:${size}px;height:${size}px;
+        top:${Math.random()*80+10}%;
+        left:${Math.random()*80+10}%;
+        animation-delay:${Math.random()*3}s;
+        animation-duration:${Math.random()*3+4}s;
+      `;
+      sec.appendChild(dot);
+    }
+  });
+})();
+
+// ===================== PARALLAX =====================
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const clouds = document.querySelectorAll('.cloud');
+  clouds.forEach((c, i) => {
+    c.style.transform += ` translateY(${scrollY * (0.05 + i*0.01)}px)`;
+  });
+});
+</script>
+</body>
+</html>
